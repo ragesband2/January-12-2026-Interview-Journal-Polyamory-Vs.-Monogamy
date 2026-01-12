@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Journal: Polyamory Vs. Monogamy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a148c;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        h1:hover {
+            transform: scale(1.05);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6a1b9a;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+            transition: background-color 0.3s ease;
+        }
+
+        .title-cell {
+            font-weight: 600;
+            color: #4a148c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .title-cell:hover {
+            color: #7b1fa2;
+            transform: translateX(5px);
+        }
+
+        .image-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .animated-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: hueRotate 2s ease-in-out infinite, glow 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .animated-image:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes hueRotate {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            50% { filter: hue-rotate(180deg) saturate(150%); }
+            100% { filter: hue-rotate(360deg) saturate(100%); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px #667eea; }
+            50% { box-shadow: 0 0 20px #764ba2, 0 0 30px #667eea; }
+            100% { box-shadow: 0 0 5px #667eea; }
+        }
+
+        .link-cell {
+            text-align: center;
+        }
+
+        .custom-link {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .custom-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .voice-btn {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .voice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .voice-btn:active {
+            transform: translateY(0);
+        }
+
+        .speaking {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .intro-text {
+            text-align: center;
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .intro-text:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 onclick="speakText('Interview Journal: Polyamory Vs. Monogamy', 'female')">Interview Journal: Polyamory Vs. Monogamy</h1>
+        <p class="subtitle" onclick="speakText('Isang komprehensibong pag-aaral sa mga iba\'t ibang pananaw sa relasyon', 'male')">
+            Isang komprehensibong pag-aaral sa mga iba't ibang pananaw sa relasyon
+        </p>
+        
+        <div class="intro-text" onclick="speakText('Mag-click sa anumang salita o link para marinig ang boses na babasahin ito. Ang mga larawan ay may animasyon na hue saturation at glow effect.', 'female')">
+            Mag-click sa anumang salita o link para marinig ang boses na babasahin ito. Ang mga larawan ay may animasyon na hue saturation at glow effect.
+        </div>
+
+        <div class="controls">
+            <button class="voice-btn" onclick="toggleVoice('female')">👩 Boses ng Babae</button>
+            <button class="voice-btn" onclick="toggleVoice('male')">👨 Boses ng Lalaki</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bahagi</th>
+                        <th>Larawan</th>
+                        <th>Kawastuhan</th>
+                        <th>Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Pangunahing Interview Journal', 'male')">Pangunahing Interview Journal</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal1/80/80.jpg" alt="Journal 1" class="animated-image" onclick="speakText('Pangunahing Interview Journal', 'female')">
+                        </td>
+                        <td onclick="speakText('Panimulang bahagi ng interview journal', 'male')">Panimulang bahagi ng interview journal</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang pangunahing interview journal', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 1: Panimula', 'female')">Bahagi 1: Panimula</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal2/80/80.jpg" alt="Journal 2" class="animated-image" onclick="speakText('Bahagi 1: Panimula', 'male')">
+                        </td>
+                        <td onclick="speakText('Unang bahagi ng serye', 'female')">Unang bahagi ng serye</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-1/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 1', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 2: Polyamory Basics', 'male')">Bahagi 2: Polyamory Basics</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal3/80/80.jpg" alt="Journal 3" class="animated-image" onclick="speakText('Bahagi 2: Polyamory Basics', 'female')">
+                        </td>
+                        <td onclick="speakText('Pangunahing kaalaman tungkol sa polyamory', 'male')">Pangunahing kaalaman tungkol sa polyamory</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-2-/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 2', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 3: Monogamy Explained', 'female')">Bahagi 3: Monogamy Explained</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal4/80/80.jpg" alt="Journal 4" class="animated-image" onclick="speakText('Bahagi 3: Monogamy Explained', 'male')">
+                        </td>
+                        <td onclick="speakText('Paliwanag tungkol sa monogamy', 'female')">Paliwanag tungkol sa monogamy</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-3/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 3', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 4: Komparasyon', 'male')">Bahagi 4: Komparasyon</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal5/80/80.jpg" alt="Journal 5" class="animated-image" onclick="speakText('Bahagi 4: Komparasyon', 'female')">
+                        </td>
+                        <td onclick="speakText('Pagkukumpara ng dalawang sistema', 'male')">Pagkukumpara ng dalawang sistema</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-4/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 4', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 5: Mga Katanungan', 'female')">Bahagi 5: Mga Katanungan</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal6/80/80.jpg" alt="Journal 6" class="animated-image" onclick="speakText('Bahagi 5: Mga Katanungan', 'male')">
+                        </td>
+                        <td onclick="speakText('Madalas itanong tungkol sa relasyon', 'female')">Madalas itanong tungkol sa relasyon</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-5/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 5', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 6: Personal Stories', 'male')">Bahagi 6: Personal Stories</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal7/80/80.jpg" alt="Journal 7" class="animated-image" onclick="speakText('Bahagi 6: Personal Stories', 'female')">
+                        </td>
+                        <td onclick="speakText('Mga personal na karanasan', 'male')">Mga personal na karanasan</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-6/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 6', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 7: Psychological View', 'female')">Bahagi 7: Psychological View</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal8/80/80.jpg" alt="Journal 8" class="animated-image" onclick="speakText('Bahagi 7: Psychological View', 'male')">
+                        </td>
+                        <td onclick="speakText('Perspektibong sikolohikal', 'female')">Perspektibong sikolohikal</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-7/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 7', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 8: Societal Impact', 'male')">Bahagi 8: Societal Impact</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal9/80/80.jpg" alt="Journal 9" class="animated-image" onclick="speakText('Bahagi 8: Societal Impact', 'female')">
+                        </td>
+                        <td onclick="speakText('Epekto sa lipunan', 'male')">Epekto sa lipunan</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-8/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 8', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 9: Legal Aspects', 'female')">Bahagi 9: Legal Aspects</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal10/80/80.jpg" alt="Journal 10" class="animated-image" onclick="speakText('Bahagi 9: Legal Aspects', 'male')">
+                        </td>
+                        <td onclick="speakText('Mga legal na isyu', 'female')">Mga legal na isyu</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-9/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 9', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 10: Cultural Differences', 'male')">Bahagi 10: Cultural Differences</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal11/80/80.jpg" alt="Journal 11" class="animated-image" onclick="speakText('Bahagi 10: Cultural Differences', 'female')">
+                        </td>
+                        <td onclick="speakText('Pagkakaiba sa kultura', 'male')">Pagkakaiba sa kultura</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-10/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 10', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 11: Communication', 'female')">Bahagi 11: Communication</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal12/80/80.jpg" alt="Journal 12" class="animated-image" onclick="speakText('Bahagi 11: Communication', 'male')">
+                        </td>
+                        <td onclick="speakText('Mahalaga ng pakikipag-usap', 'female')">Mahalaga ng pakikipag-usap</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-11/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 11', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 12: Jealousy Management', 'male')">Bahagi 12: Jealousy Management</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal13/80/80.jpg" alt="Journal 13" class="animated-image" onclick="speakText('Bahagi 12: Jealousy Management', 'female')">
+                        </td>
+                        <td onclick="speakText('Pamamahala sa selos', 'male')">Pamamahala sa selos</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-12/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 12', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 13: Relationship Dynamics', 'female')">Bahagi 13: Relationship Dynamics</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal14/80/80.jpg" alt="Journal 14" class="animated-image" onclick="speakText('Bahagi 13: Relationship Dynamics', 'male')">
+                        </td>
+                        <td onclick="speakText('Dinamika ng relasyon', 'female')">Dinamika ng relasyon</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-13/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 13', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 14: Future Perspectives', 'male')">Bahagi 14: Future Perspectives</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal15/80/80.jpg" alt="Journal 15" class="animated-image" onclick="speakText('Bahagi 14: Future Perspectives', 'female')">
+                        </td>
+                        <td onclick="speakText('Pananaw para sa kinabukasan', 'male')">Pananaw para sa kinabukasan</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-14/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 14', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 15: Research Findings', 'female')">Bahagi 15: Research Findings</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal16/80/80.jpg" alt="Journal 16" class="animated-image" onclick="speakText('Bahagi 15: Research Findings', 'male')">
+                        </td>
+                        <td onclick="speakText('Mga resulta ng pananaliksik', 'female')">Mga resulta ng pananaliksik</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-15/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 15', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 16: Expert Opinions', 'male')">Bahagi 16: Expert Opinions</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal17/80/80.jpg" alt="Journal 17" class="animated-image" onclick="speakText('Bahagi 16: Expert Opinions', 'female')">
+                        </td>
+                        <td onclick="speakText('Opinyon ng mga eksperto', 'male')">Opinyon ng mga eksperto</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-16/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 16', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 17: Case Studies', 'female')">Bahagi 17: Case Studies</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal18/80/80.jpg" alt="Journal 18" class="animated-image" onclick="speakText('Bahagi 17: Case Studies', 'male')">
+                        </td>
+                        <td onclick="speakText('Mga kaso na pinag-aralan', 'female')">Mga kaso na pinag-aralan</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-17/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang bahagi 17', 'male')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="title-cell" onclick="speakText('Bahagi 18: Konklusyon', 'male')">Bahagi 18: Konklusyon</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/journal19/80/80.jpg" alt="Journal 19" class="animated-image" onclick="speakText('Bahagi 18: Konklusyon', 'female')">
+                        </td>
+                        <td onclick="speakText('Pangwakas na bahagi', 'male')">Pangwakas na bahagi</td>
+                        <td class="link-cell">
+                            <a href="https://ragesband2.github.io/January-11-2026-Interview-Journal-2025-2026-Part-18-/" 
+                               target="_blank" 
+                               class="custom-link"
+                               onclick="handleLinkClick(event, 'Buksan ang huling bahagi', 'female')">
+                                Buksan
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <p onclick="speakText('Salamat sa pagbisita sa aming Interview Journal. Mag-click sa anumang elemento para marinig ang boses.', 'male')" 
+               style="color: #666; cursor: pointer; padding: 10px; border-radius: 10px; transition: background-color 0.3s ease;"
+               onmouseover="this.style.backgroundColor='#f0f0f0'"
+               onmouseout="this.style.backgroundColor='transparent'">
+                💝 Salamat sa pagbisita sa aming Interview Journal. Mag-click sa anumang elemento para marinig ang boses.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentVoice = null;
+        let voices = [];
+        let isSpeaking = false;
+
+        // Load voices
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+            // Set default voices
+            const femaleVoice = voices.find(voice => voice.name.includes('female') || voice.name.includes('Female') || voice.name.includes('Samantha') || voice.name.includes('Karen'));
+            const maleVoice = voices.find(voice => voice.name.includes('male') || voice.name.includes('Male') || voice.name.includes('Alex') || voice.name.includes('Daniel'));
+            
+            if (femaleVoice) currentVoice = femaleVoice;
+            else if (voices.length > 0) currentVoice = voices[0];
+        }
+
+        // Initialize voices when page loads
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+
+        // Speak text function
+        function speakText(text, gender = 'female') {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.9;
+            utterance.pitch = gender === 'female' ? 1.2 : 0.9;
+            utterance.volume = 1;
+            
+            // Select voice based on gender
+            if (gender === 'female') {
+                const femaleVoice = voices.find(voice => 
+                    voice.name.includes('female') || 
+                    voice.name.includes('Female') || 
+                    voice.name.includes('Samantha') || 
+                    voice.name.includes('Karen') ||
+                    voice.name.includes('Google') ||
+                    voice.name.includes('Zira')
+                );
+                if (femaleVoice) utterance.voice = femaleVoice;
+            } else {
+                const maleVoice = voices.find(voice => 
+                    voice.name.includes('male') || 
+                    voice.name.includes('Male') || 
+                    voice.name.includes('Alex') || 
+                    voice.name.includes('Daniel') ||
+                    voice.name.includes('David')
+                );
+                if (maleVoice) utterance.voice = maleVoice;
+            }
+            
+            // Add visual feedback
+            document.body.classList.add('speaking');
+            
+            utterance.onend = function() {
+                document.body.classList.remove('speaking');
+                isSpeaking = false;
+            };
+            
+            utterance.onerror = function() {
+                document.body.classList.remove('speaking');
+                isSpeaking = false;
+            };
+            
+            isSpeaking = true;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Handle link click with speech
+        function handleLinkClick(event, text, gender) {
+            event.preventDefault();
+            const link = event.target;
+            
+            // Speak the text first
+            speakText(text, gender);
+            
+            // Wait for speech to finish before opening link
+            setTimeout(() => {
+                window.open(link.href, '_blank');
+            }, 2000);
+        }
+
+        // Toggle voice function
+        function toggleVoice(gender) {
+            const message = gender === 'female' ? 
+                'Boses ng babae ang napili' : 
+                'Boses ng lalaki ang napili';
+            speakText(message, gender);
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === '1') {
+                speakText('Boses ng babae ang napili', 'female');
+            } else if (event.key === '2') {
+                speakText('Boses ng lalaki ang napili', 'male');
+            }
+        });
+
+        // Auto-welcome message
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                speakText('Maligayang pagdating sa Interview Journal: Polyamory Vs. Monogamy. Mag-click sa anumang salita o link para marinig ang boses.', 'female');
+            }, 1000);
+        });
+
+        // Add hover sound effect (visual feedback since we can't play actual sounds easily)
+        document.querySelectorAll('.custom-link, .title-cell, .animated-image').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
